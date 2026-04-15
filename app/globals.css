@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-line;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-obsidian font-sans text-ink antialiased;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 12% 10%, rgba(195, 23, 45, 0.22), transparent 26%),
+      radial-gradient(circle at 88% 8%, rgba(37, 99, 255, 0.18), transparent 24%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: auto, auto, 88px 88px, 88px 88px;
+    background-position: top left, top right, center center, center center;
+  }
+
+  @media (pointer: fine) {
+    .has-custom-cursor,
+    .has-custom-cursor * {
+      cursor: none !important;
+    }
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.06) 0%, rgba(0, 0, 0, 0.72) 72%, rgba(0, 0, 0, 0.96) 100%);
+    z-index: -1;
+  }
+
+  a {
+    @apply transition-colors duration-300;
+  }
+
+  button,
+  input,
+  textarea {
+    @apply focus-visible:outline-none;
+  }
+
+  a,
+  button,
+  input,
+  textarea,
+  [role="button"] {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: rgba(37, 99, 255, 0.35);
+    color: #ffffff;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-8xl px-4 sm:px-6 lg:px-10 xl:px-14;
+  }
+
+  .section-frame {
+    @apply relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-white/[0.035] shadow-panel backdrop-blur-sm;
+    background-image:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015)),
+      linear-gradient(135deg, rgba(195, 23, 45, 0.05), transparent 30%, transparent 70%, rgba(37, 99, 255, 0.04));
+  }
+
+  .surface-card {
+    @apply rounded-[1.4rem] border border-white/10 bg-white/[0.03];
+  }
+
+  .eyebrow {
+    @apply mb-4 inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.34em] text-redBright;
+  }
+
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-9 bg-red/80;
+  }
+
+  .display-title {
+    @apply font-display text-[2.85rem] font-semibold leading-[0.94] tracking-[-0.045em] text-ink sm:text-[3.75rem] lg:text-[5.5rem] xl:text-[6.4rem];
+  }
+
+  .section-title {
+    @apply font-display text-[2rem] font-semibold leading-[1] tracking-[-0.04em] text-ink sm:text-[2.75rem] lg:text-[3.65rem];
+  }
+
+  .muted-copy {
+    @apply text-[0.95rem] leading-7 text-mist sm:text-base;
+  }
+
+  .section-copy {
+    @apply text-sm leading-7 text-mist sm:text-[0.98rem];
+  }
+
+  .signal-tag {
+    @apply inline-flex items-center rounded-full border border-red/35 bg-red/10 px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.24em] text-redBright;
+  }
+
+  .link-accent {
+    @apply text-blueBright hover:text-ink;
+  }
+
+  .interactive-outline {
+    @apply focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian;
+  }
+
+  .hero-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95), transparent);
+  }
+}
