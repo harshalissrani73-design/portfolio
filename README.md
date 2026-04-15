@@ -60,3 +60,4 @@ Then verify:
 ## Deployment
 
 Deploy to Vercel as a standard Next.js project and set the same environment variables in the Vercel dashboard.
+"# portfolio" 
